@@ -1,0 +1,5 @@
+venv/
+uploads/
+reports/
+__pycache__/
+*.csv
