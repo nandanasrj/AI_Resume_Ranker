@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI-Powered Resume Ranker</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        .container { max-width: 800px; margin: auto; }
+        textarea { width: 100%; height: 180px; }
+        button { margin-top: 20px; padding: 10px 20px; cursor: pointer; }
+        .flash { color: red; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>AI-Powered Resume Ranker</h1>
+    <p>Upload a job description and multiple PDF resumes to rank candidates.</p>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">
+          {% for message in messages %}
+            <p>{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" enctype="multipart/form-data">
+        <label><strong>Job Description</strong></label><br>
+        <textarea name="job_description" placeholder="Paste job description here..." required></textarea><br><br>
+
+        <label><strong>Upload PDF Resumes</strong> (multiple allowed):</label><br>
+        <input type="file" name="resumes" multiple accept=".pdf"><br><br>
+
+        <button type="submit">Rank Candidates</button>
+    </form>
+</div>
+</body>
+</html>

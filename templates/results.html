@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ranking Results</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        .container { max-width: 900px; margin: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background: #f4f4f4; }
+        a.button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #007bff;
+            color: #fff;
+            text-decoration: none;
+        }
+        a.button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Ranked Candidates</h1>
+    <p>Ranking based on similarity to the job description.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Rank</th>
+                <th>Candidate (File Name)</th>
+                <th>Final Score</th>
+                <th>Cosine Score</th>
+                <th>Keyword Score</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for row in tables %}
+            <tr>
+                <td>{{ row.rank }}</td>
+                <td>{{ row.candidate }}</td>
+                <td>{{ row.score }}</td>
+                <td>{{ row.cosine_score }}</td>
+                <td>{{ row.keyword_score }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a class="button" href="{{ url_for('download_report', report_name=report_name) }}">
+        Download HR Report (CSV)
+    </a>
+    <br><br>
+    <a href="{{ url_for('index') }}">← Go Back</a>
+</div>
+</body>
+</html>
